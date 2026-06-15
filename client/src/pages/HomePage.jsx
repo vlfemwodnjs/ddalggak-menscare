@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
 import { useCart } from '@/context/CartContext'
 import { useWishlist } from '@/context/WishlistContext'
@@ -9,10 +9,12 @@ const CATEGORIES = ['전체', '토너', '앰플', '크림', '선크림']
 
 export default function HomePage() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { user, logout } = useAuth()
   const { cartCount } = useCart()
   const { isWished, toggleWishlist } = useWishlist()
 
+  const [toast, setToast] = useState(location.state?.welcome || '')
   const [scrolled, setScrolled] = useState(false)
   const [heroVisible, setHeroVisible] = useState(false)
   const [products, setProducts] = useState([])
@@ -26,6 +28,12 @@ export default function HomePage() {
 
   const debounceRef = useRef(null)
   const LIMIT = 8
+
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(''), 3000)
+    return () => clearTimeout(t)
+  }, [toast])
 
   useEffect(() => {
     const t = setTimeout(() => setHeroVisible(true), 100)
@@ -113,12 +121,38 @@ export default function HomePage() {
           .search-wrap-r { max-width: 100% !important; }
           .footer-inner-r { flex-direction: column !important; gap: 10px !important; text-align: center !important; }
         }
+        @keyframes toastIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes toastOut {
+          from { opacity: 1; transform: translateY(0); }
+          to   { opacity: 0; transform: translateY(20px); }
+        }
+        .welcome-toast { animation: toastIn 0.35s ease forwards; }
         @media (max-width: 480px) {
           .hero-main-r  { font-size: 40px !important; }
           .hero-sub-r   { font-size: 18px !important; }
           .brand-title-r { font-size: 40px !important; }
         }
       `}</style>
+
+      {/* 환영 토스트 */}
+      {toast && (
+        <div className="welcome-toast" style={{
+          position: 'fixed', bottom: 32, left: '50%', transform: 'translateX(-50%)',
+          background: '#1a1f35', color: '#fff', borderRadius: 12,
+          padding: '14px 24px', fontSize: 14, fontWeight: 600,
+          boxShadow: '0 8px 24px rgba(0,0,0,0.25)',
+          display: 'flex', alignItems: 'center', gap: 10,
+          zIndex: 9999, whiteSpace: 'nowrap',
+        }}>
+          <div style={{ width: 22, height: 22, borderRadius: '50%', background: 'linear-gradient(135deg,#4F7FFF,#a78bfa)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5L4.5 8L9 3" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </div>
+          {toast}님 환영합니다!
+        </div>
+      )}
 
       {/* 네비게이션 바 */}
       <nav style={{ ...s.nav, ...(scrolled ? s.navScrolled : {}) }}>

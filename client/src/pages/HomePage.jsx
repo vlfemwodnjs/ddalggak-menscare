@@ -14,7 +14,7 @@ export default function HomePage() {
   const { cartCount } = useCart()
   const { isWished, toggleWishlist } = useWishlist()
 
-  const [toast, setToast] = useState(location.state?.welcome || '')
+  const [toast, setToast] = useState('')
   const [scrolled, setScrolled] = useState(false)
   const [heroVisible, setHeroVisible] = useState(false)
   const [products, setProducts] = useState([])
@@ -30,10 +30,13 @@ export default function HomePage() {
   const LIMIT = 8
 
   useEffect(() => {
-    if (!toast) return
-    const t = setTimeout(() => setToast(''), 3000)
-    return () => clearTimeout(t)
-  }, [toast])
+    if (location.state?.welcome) {
+      setToast(location.state.welcome)
+      window.history.replaceState({}, document.title)
+      const t = setTimeout(() => setToast(''), 3000)
+      return () => clearTimeout(t)
+    }
+  }, [])
 
   useEffect(() => {
     const t = setTimeout(() => setHeroVisible(true), 100)

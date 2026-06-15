@@ -131,10 +131,19 @@ export default function RegisterPage() {
         .reg-check-box.checked { background: #4F7FFF; border-color: #4F7FFF; }
         .reg-check-box.checked::after { content: ''; display: block; width: 5px; height: 9px; border: 2px solid #fff; border-top: none; border-left: none; transform: rotate(45deg) translateY(-1px); }
         textarea:focus { outline: none; border-color: #4F7FFF !important; box-shadow: 0 0 0 3px rgba(79,127,255,0.1) !important; }
+        @media (max-width: 768px) {
+          .reg-sidebar { display: none !important; }
+          .reg-main { width: 100% !important; }
+          .reg-topbar { padding: 16px 20px !important; }
+          .reg-content { padding: 8px 20px 40px !important; max-width: 100% !important; }
+          .reg-form-grid { grid-template-columns: 1fr !important; }
+          .reg-btn-row { flex-direction: column !important; }
+          .reg-btn-row button { width: 100% !important; justify-content: center !important; }
+        }
       `}</style>
 
       {/* 왼쪽 사이드바 */}
-      <aside style={s.sidebar}>
+      <aside className="reg-sidebar" style={s.sidebar}>
         <div style={s.logo}>
           <div style={s.logoDot} />
           <span style={s.logoText}>딸깍맨즈케어</span>
@@ -196,12 +205,12 @@ export default function RegisterPage() {
       </aside>
 
       {/* 오른쪽 메인 */}
-      <main style={s.main}>
-        <div style={s.topBar}>
+      <main className="reg-main" style={s.main}>
+        <div className="reg-topbar" style={s.topBar}>
           <span style={s.helpText}>문제가 있으신가요? <a href="#" style={s.helpLink}>도움받기</a></span>
         </div>
 
-        <div style={s.content}>
+        <div className="reg-content" style={s.content}>
 
           {/* Step 1 */}
           {step === 1 && (
@@ -271,7 +280,7 @@ export default function RegisterPage() {
                 </label>
               </div>
 
-              <div style={s.btnRow}>
+              <div className="reg-btn-row" style={s.btnRow}>
                 <button className="reg-btn-next" onClick={handleStep1Next} style={s.btnNext}>
                   다음 단계
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
@@ -300,7 +309,7 @@ export default function RegisterPage() {
               )}
 
               <div style={s.formCard}>
-                <div style={s.formGrid}>
+                <div className="reg-form-grid" style={s.formGrid}>
                   <Field label="아이디" name="userId" value={form.userId} onChange={handleFormChange} error={formErrors.userId} placeholder="4자 이상 입력해주세요" />
                   <Field label="이름" name="name" value={form.name} onChange={handleFormChange} error={formErrors.name} placeholder="홍길동" />
                   <Field label="이메일" name="email" type="email" value={form.email} onChange={handleFormChange} error={formErrors.email} placeholder="example@email.com" />
@@ -331,7 +340,7 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              <div style={s.btnRow}>
+              <div className="reg-btn-row" style={s.btnRow}>
                 <button className="reg-btn-prev" onClick={() => setStep(1)} style={s.btnPrev}>이전으로</button>
                 <button className="reg-btn-next" onClick={handleStep2Next} style={s.btnNext}>
                   가입 완료하기

@@ -60,10 +60,16 @@ export default function LoginPage() {
         }
         .login-btn:active:not(:disabled) { transform: translateY(0); }
         .login-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        @media (max-width: 768px) {
+          .login-sidebar { display: none !important; }
+          .login-main { width: 100% !important; }
+          .login-topbar { padding: 16px 20px !important; }
+          .login-content { padding: 20px 20px 40px !important; max-width: 100% !important; justify-content: flex-start !important; }
+        }
       `}</style>
 
       {/* 왼쪽 사이드바 */}
-      <aside style={s.sidebar}>
+      <aside className="login-sidebar" style={s.sidebar}>
         <div style={s.logo}>
           <div style={s.logoDot} />
           <span style={s.logoText}>딸깍맨즈케어</span>
@@ -98,15 +104,15 @@ export default function LoginPage() {
       </aside>
 
       {/* 오른쪽 메인 */}
-      <main style={s.main}>
-        <div style={s.topBar}>
+      <main className="login-main" style={s.main}>
+        <div className="login-topbar" style={s.topBar}>
           <span style={s.topBarText}>
             아직 회원이 아니신가요?{' '}
             <Link to="/register" style={s.topBarLink}>회원가입</Link>
           </span>
         </div>
 
-        <div style={s.content}>
+        <div className="login-content" style={s.content}>
           <div style={s.pageHead}>
             <span style={s.badge}>로그인</span>
             <h1 style={s.pageTitle}>계정에 로그인하세요</h1>

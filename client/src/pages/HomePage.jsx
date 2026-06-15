@@ -30,9 +30,10 @@ export default function HomePage() {
   const LIMIT = 8
 
   useEffect(() => {
-    if (location.state?.welcome) {
-      setToast(location.state.welcome)
-      window.history.replaceState({}, document.title)
+    const name = sessionStorage.getItem('welcome')
+    if (name) {
+      sessionStorage.removeItem('welcome')
+      setToast(name)
       const t = setTimeout(() => setToast(''), 3000)
       return () => clearTimeout(t)
     }

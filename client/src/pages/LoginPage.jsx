@@ -33,7 +33,8 @@ export default function LoginPage() {
     try {
       const { data } = await api.post('/auth/login', { userId: form.userId, password: form.password })
       login(data.token, data.user)
-      navigate('/', { state: { welcome: data.user.name } })
+      sessionStorage.setItem('welcome', data.user.name)
+      navigate('/')
     } catch (err) {
       setSubmitError(err.response?.data?.message || '로그인 중 오류가 발생했습니다.')
     } finally {
